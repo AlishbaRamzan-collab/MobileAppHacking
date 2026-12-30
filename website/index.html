@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>app Tester</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="scaffold">
+      <header class="top-app-bar">
+        <div class="top-bar-inner">
+          <div class="brand">
+            <span class="app-badge" aria-hidden="true">AT</span>
+            <div>
+              <h1 class="app-title">app Tester</h1>
+              <p class="app-subtitle">com.alveonstudio.apptester &middot; Web Edition</p>
+            </div>
+          </div>
+          <div class="theme-controls" role="group" aria-label="Theme mode">
+            <button type="button" class="chip" data-theme="system">System</button>
+            <button type="button" class="chip" data-theme="light">Light</button>
+            <button type="button" class="chip" data-theme="dark">Dark</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="content">
+        <section class="card surface-card" aria-labelledby="greeting-heading">
+          <span class="eyebrow">MainActivity &rarr; Greeting()</span>
+          <h2 id="greeting-heading" class="greeting-text">Hello Android!</h2>
+          <p class="body-large muted">
+            Converted from Jetpack Compose Material 3 (<code class="inline-code">MainActivity.kt</code>)
+            using <code class="inline-code">AppTesterTheme</code> tokens.
+          </p>
+
+          <form class="greeting-form" id="greetingForm">
+            <label for="nameInput" class="field-label">Greeting <code class="inline-code">name</code> parameter</label>
+            <div class="input-row">
+              <input
+                id="nameInput"
+                class="m3-input"
+                type="text"
+                value="Android"
+                maxlength="60"
+                placeholder="Enter a name..."
+              />
+              <button type="submit" class="m3-button">Update</button>
+              <button type="button" id="resetBtn" class="m3-button tonal">Reset</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="card info-card" aria-label="Converted app details">
+          <h3 class="section-title">Converted Android Specifications</h3>
+          <dl class="spec-grid">
+            <div>
+              <dt>Application ID</dt>
+              <dd class="mono">com.alveonstudio.apptester</dd>
+            </div>
+            <div>
+              <dt>Version</dt>
+              <dd class="mono">1.0 (versionCode 1)</dd>
+            </div>
+            <div>
+              <dt>Theme</dt>
+              <dd class="mono">Material 3 (Purple40 / Purple80)</dd>
+            </div>
+            <div>
+              <dt>Active Mode</dt>
+              <dd class="mono" id="activeThemeLabel">System</dd>
+            </div>
+          </dl>
+        </section>
+      </main>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

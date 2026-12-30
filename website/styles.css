@@ -1,0 +1,249 @@
+:root {
+  /* LightColorScheme from app/ui/theme/Color.kt & Theme.kt */
+  --md-primary: #6650a4;
+  --md-on-primary: #ffffff;
+  --md-secondary: #625b71;
+  --md-tertiary: #7d5260;
+  --md-background: #fffbfe;
+  --md-surface: #ffffff;
+  --md-surface-variant: #f4eff4;
+  --md-on-surface: #1c1b1f;
+  --md-on-surface-muted: #49454f;
+  --md-outline: #cac4d0;
+  --md-primary-container: #eaddff;
+  --md-on-primary-container: #21005d;
+}
+
+:root[data-resolved-theme="dark"] {
+  /* DarkColorScheme from app/ui/theme/Color.kt & Theme.kt */
+  --md-primary: #d0bcff;
+  --md-on-primary: #381e72;
+  --md-secondary: #ccc2dc;
+  --md-tertiary: #efb8c8;
+  --md-background: #141218;
+  --md-surface: #1d1b20;
+  --md-surface-variant: #2b2930;
+  --md-on-surface: #e6e0e9;
+  --md-on-surface-muted: #cac4d0;
+  --md-outline: #49454f;
+  --md-primary-container: #4f378b;
+  --md-on-primary-container: #eaddff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--md-background);
+  color: var(--md-on-surface);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.scaffold {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.top-app-bar {
+  background: var(--md-surface);
+  border-bottom: 1px solid var(--md-outline);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.top-bar-inner {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 0.9rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.app-badge {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+}
+
+.app-title {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.app-subtitle {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--md-on-surface-muted);
+}
+
+.theme-controls {
+  display: inline-flex;
+  gap: 0.35rem;
+  background: var(--md-surface-variant);
+  padding: 0.25rem;
+  border-radius: 999px;
+}
+
+.chip {
+  border: none;
+  background: transparent;
+  color: var(--md-on-surface-muted);
+  font-size: 0.84rem;
+  font-weight: 600;
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.chip.active {
+  background: var(--md-primary);
+  color: var(--md-on-primary);
+}
+
+.content {
+  max-width: 880px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.card {
+  background: var(--md-surface);
+  border: 1px solid var(--md-outline);
+  border-radius: 20px;
+  padding: 1.5rem;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--md-tertiary);
+}
+
+.greeting-text {
+  margin: 0.65rem 0 0.5rem;
+  font-size: 2rem;
+  line-height: 1.25;
+  color: var(--md-primary);
+}
+
+/* Matches Typography.bodyLarge in app/ui/theme/Type.kt */
+.body-large {
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 0.5px;
+  margin: 0;
+}
+
+.muted {
+  color: var(--md-on-surface-muted);
+}
+
+.inline-code,
+.mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.inline-code {
+  background: var(--md-surface-variant);
+  padding: 0.1rem 0.35rem;
+  border-radius: 6px;
+  font-size: 0.88em;
+}
+
+.greeting-form {
+  margin-top: 1.35rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--md-outline);
+}
+
+.field-label {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 600;
+  margin-bottom: 0.55rem;
+}
+
+.input-row {
+  display: flex;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.m3-input {
+  flex: 1 1 220px;
+  padding: 0.65rem 0.85rem;
+  border-radius: 12px;
+  border: 1px solid var(--md-outline);
+  background: var(--md-background);
+  color: var(--md-on-surface);
+  font-size: 0.96rem;
+}
+
+.m3-button {
+  border: none;
+  border-radius: 999px;
+  padding: 0.65rem 1.2rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  background: var(--md-primary);
+  color: var(--md-on-primary);
+}
+
+.m3-button.tonal {
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+}
+
+.section-title {
+  margin: 0 0 1rem;
+  font-size: 1.05rem;
+}
+
+.spec-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  margin: 0;
+}
+
+.spec-grid dt {
+  font-size: 0.78rem;
+  color: var(--md-on-surface-muted);
+  margin-bottom: 0.25rem;
+}
+
+.spec-grid dd {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 600;
+}

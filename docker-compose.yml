@@ -1,0 +1,65 @@
+services:
+  mobsf:
+    image: opensecurity/mobile-security-framework-mobsf:v4.7.1
+    container_name: apk-scanner-mobsf
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      - MOBSF_API_KEY=${MOBSF_API_KEY:?Set MOBSF_API_KEY in .env}
+    volumes:
+      - mobsf_data:/home/mobsf/.MobSF
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import os,urllib.request; urllib.request.urlopen(urllib.request.Request('http://127.0.0.1:8000/api/v1/scans',headers={'Authorization':os.environ['MOBSF_API_KEY']}),timeout=4)"
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 90s
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: apk-scanner-backend
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      - DATABASE_URL=sqlite:////app/data/scanner.db
+      - UPLOAD_QUARANTINE_DIR=/app/data/quarantine
+      - REPORTS_DIR=/app/data/reports
+      - MAX_APK_SIZE_MB=${MAX_APK_SIZE_MB:-100}
+      - MAX_UNCOMPRESSED_SIZE_MB=${MAX_UNCOMPRESSED_SIZE_MB:-300}
+      - MOBSF_URL=http://mobsf:8000
+      - MOBSF_API_KEY=${MOBSF_API_KEY:?Set MOBSF_API_KEY in .env}
+      - MOBSF_TIMEOUT_SECONDS=${MOBSF_TIMEOUT_SECONDS:-180}
+      - ENABLE_LLM_REMEDIATION=${ENABLE_LLM_REMEDIATION:-false}
+      - LLM_API_KEY=${LLM_API_KEY:-}
+      - LLM_MODEL=${LLM_MODEL:-gpt-4o-mini}
+      - CORS_ORIGINS=http://localhost:5173,http://127.0.0.1:5173
+    volumes:
+      - backend_data:/app/data
+    depends_on:
+      mobsf:
+        condition: service_healthy
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        - VITE_API_BASE_URL=http://localhost:8080
+    container_name: apk-scanner-frontend
+    ports:
+      - "127.0.0.1:5173:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  mobsf_data:
+  backend_data:
